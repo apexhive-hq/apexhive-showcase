@@ -56,15 +56,15 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">Ops, Email &amp; Risk</div>
-          <div class="stat-val stat-val-neutral">OpenCenter &bull; DMARC &bull; EvalShield</div>
-          <div class="stat-label">Self-hosted ERP, DMARC RUA guard, and read-only risk shield</div>
+          <div class="stat-val stat-val-neutral">OpenCenter &bull; DMARC &bull; EvalShield &bull; slimquant</div>
+          <div class="stat-label">Self-hosted ERP, DMARC RUA guard, and read-only risk gates</div>
         </div>
       </div>
     </section>
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Six MIT-licensed repositories for agent tooling, payment verification, operations, and email defense, alongside EvalShield Copilot for read-only trading risk control.</p>
+      <p class="sub">Seven MIT-licensed repositories for agent tooling, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -79,7 +79,7 @@
             <tr>
               <td>
                 <span class="tag">AI Agent &amp; MCP Tools</span><br />
-                <strong><a href="https://github.com/apexhive-hq/slimmcp-proxy" target="_blank" rel="noopener noreferrer"><code>slimmcp-proxy</code></a> (<code>v1.0.3</code>)</strong>
+                <strong><a href="https://github.com/apexhive-hq/slimmcp-proxy" target="_blank" rel="noopener noreferrer"><code>slimmcp-proxy</code></a> (<code>v1.0.5</code>)</strong>
               </td>
               <td>Stop AI agents from burning context tokens loading dozens of unused MCP tool schemas. Exposes 3 meta-tools across <code>stdio</code>, <code>Streamable-HTTP</code>, and <code>SSE</code> for BM25 discovery, lazy single-tool schema lookup, fail-closed secret redaction, isolated child env, and deny-overrides RBAC/budget rules.</td>
               <td>
@@ -93,7 +93,7 @@
             <tr>
               <td>
                 <span class="tag">AI Agent &amp; MCP Tools</span><br />
-                <strong><a href="https://github.com/apexhive-hq/mcp-doctor" target="_blank" rel="noopener noreferrer"><code>mcp-doctor</code></a> (<code>v1.0.2</code>)</strong>
+                <strong><a href="https://github.com/apexhive-hq/mcp-doctor" target="_blank" rel="noopener noreferrer"><code>mcp-doctor</code></a> (<code>v1.0.4</code>)</strong>
               </td>
               <td>Static CI security and context-tax linter for MCP server configs and tool schemas. Flags prompt-injection patterns, leaked credentials (masked secret evidence), untyped/bloated schemas, and policy violations with <code>A&ndash;F</code> grading, isolated stdio env, SARIF 2.1.0 output, <code>--policy</code>, and <code>--ci</code>.</td>
               <td>
@@ -105,7 +105,7 @@
             <tr>
               <td>
                 <span class="tag">Payments &amp; Web3 Ops</span><br />
-                <strong><a href="https://github.com/apexhive-hq/zerofiat-base-checkout-kit" target="_blank" rel="noopener noreferrer"><code>zerofiat-base-checkout-kit</code></a> (<code>v2.1.0</code>)</strong>
+                <strong><a href="https://github.com/apexhive-hq/zerofiat-base-checkout-kit" target="_blank" rel="noopener noreferrer"><code>zerofiat-base-checkout-kit</code></a> (<code>v2.1.2</code>)</strong>
               </td>
               <td>Non-custodial Base Mainnet USDC (<code>eip155:8453</code>) payment verification on Cloudflare Workers with EOA (<code>EIP-191</code>) + Smart Wallet (<code>ERC-1271</code> / <code>EIP-6492</code>) signature proofs, scoped <code>TxClaimLockDO</code> anti-replay locks (<code>409</code> on replay), and offline Ed25519 receipts.</td>
               <td>
@@ -117,7 +117,7 @@
             <tr>
               <td>
                 <span class="tag">Payments &amp; Web3 Ops</span><br />
-                <strong><a href="https://github.com/apexhive-hq/web3-ops-automation-pack" target="_blank" rel="noopener noreferrer"><code>web3-ops-automation-pack</code></a> (<code>v1.0.1</code>)</strong>
+                <strong><a href="https://github.com/apexhive-hq/web3-ops-automation-pack" target="_blank" rel="noopener noreferrer"><code>web3-ops-automation-pack</code></a> (<code>v1.0.3</code>)</strong>
               </td>
               <td>Four ready-to-use verification and QA modules: strict <code>BigInt</code> Base USDC watcher, <code>finalized</code> Solana SPL USDC verifier (TypeScript &amp; Python), Playwright EIP-1193 checkout QA harness, and fail-closed HMAC-authenticated n8n webhook templates.</td>
               <td>
@@ -128,7 +128,7 @@
             <tr>
               <td>
                 <span class="tag">Operations &amp; Email Defense</span><br />
-                <strong><a href="https://github.com/apexhive-hq/open-center-os" target="_blank" rel="noopener noreferrer"><code>open-center-os</code></a> (<code>v2.2.0</code>)</strong>
+                <strong><a href="https://github.com/apexhive-hq/open-center-os" target="_blank" rel="noopener noreferrer"><code>open-center-os</code></a> (<code>v2.2.2</code>)</strong>
               </td>
               <td><strong>Self-hosted multi-branch ERP</strong> for schools, studios, and service centers: student &amp; CRM trial leads, weekly class timetables, QR check-in passes, POS invoicing &amp; refunds, multi-branch revenue analytics, trilingual UI (EN/繁中/簡中) &amp; bilingual EN/ZH receipts, and <code>scrypt</code> + SQLite session revocation.</td>
               <td>
@@ -139,12 +139,24 @@
             <tr>
               <td>
                 <span class="tag">Operations &amp; Email Defense</span><br />
-                <strong><a href="https://github.com/apexhive-hq/dmarczero" target="_blank" rel="noopener noreferrer"><code>dmarczero</code></a> (<code>v1.0.0</code>)</strong>
+                <strong><a href="https://github.com/apexhive-hq/dmarczero" target="_blank" rel="noopener noreferrer"><code>dmarczero</code></a> (<code>v1.0.2</code>)</strong>
               </td>
               <td>Zero-dependency DNS/DMARC/TLS anti-drift guard and streaming <code>RUA</code> aggregate analyzer (strictly rejects <code>RUF</code> forensic PII), paired with an authenticated self-hosted Cloudflare Email Worker and customizable white-label HTML security reports.</td>
               <td>
                 <a href="https://github.com/apexhive-hq/dmarczero" target="_blank" rel="noopener noreferrer">GitHub</a><br />
                 <span class="muted">MIT &bull; Node &ge;20 CLI / &ge;22.13 Worker</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">Trading Risk Control</span><br />
+                <strong><a href="https://github.com/apexhive-hq/slimquant" target="_blank" rel="noopener noreferrer"><code>slimquant</code></a> (<code>v1.0.2</code>)</strong>
+              </td>
+              <td>Non-advisory quantitative risk gate and purged walk-forward backtester (<code>node:sqlite</code> Brier hash-chain ledger, TradingView Pine v6 export, 20 fail-closed risk laws, and stdio MCP server with opt-in LLM synthesis; zero automated order execution).</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/slimquant" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/slimquant" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;22.13 LTS</span>
               </td>
             </tr>
           </tbody>
@@ -153,13 +165,13 @@
     </section>
 
     <section id="evalshield">
-      <h2>Trading Risk Control &mdash; EvalShield Copilot (<code>v3.0.2</code>)</h2>
+      <h2>Trading Risk Control &mdash; EvalShield Copilot (<code>v3.0.4</code>)</h2>
       <p class="sub"><strong>EvalShield Copilot &mdash; Read-Only Prop-Firm &amp; Futures Risk Shield</strong>. Calculates drawdown limits, position sizing, cross-account hedging, and macro blackouts locally or on Cloudflare without broker API keys or automated order placement.</p>
 
       <div class="cards-2">
         <div class="panel">
           <span class="tag tag-cloud">Trading Risk Control &bull; Read-Only</span>
-          <h3><code>evalshield-copilot</code> (<code>v3.0.2</code>)</h3>
+          <h3><code>evalshield-copilot</code> (<code>v3.0.4</code>)</h3>
           <ul class="list-clean">
             <li><strong>Drawdown Guard:</strong> Trailing, EOD, and static drawdown checks for Topstep, Apex, MFFU, FTMO (1&amp;2-Step), and Tradeify rules.</li>
             <li><strong>Cross-Market Sizer:</strong> Position sizing and cost drag across CME Futures (<code>ES/NQ/GC/CL</code>), Gold (<code>XAUUSD</code>), FX, and Crypto Perps (<code>BTC/ETH/SOL</code> incl. <code>SOL-PERP</code>).</li>
@@ -184,7 +196,7 @@
             <li><strong>Solo Personal (1 person):</strong> Free for local CLI/Web risk evaluation, public <code>25,000</code>-run sandbox, and self-hosted <code>deploy/cloudflare-byo/</code> alerts.</li>
             <li><strong>Team (2&ndash;99 seats):</strong> <code>99 USDC</code> one-time Base Mainnet USDC checkout issuing an Ed25519 entitlement (<code>EVALSHIELD-PRO-v1</code> token + <code>evalshield-copilot-entitlement.json</code> + HTML certificate) and hosted relay access.</li>
             <li><strong>Enterprise (100+ seats):</strong> <code>499 USDC</code> one-time Base USDC license covering organization-wide seats and redistribution rights.</li>
-            <li><strong>Policies:</strong> Strictly read-only risk math; see <a href="/terms.html">Terms</a> and <a href="/refund.html">Refund Policy</a>.</li>
+            <li><strong>Policies:</strong> Strictly read-only risk math; see <a href="/terms">Terms</a> and <a href="/refund">Refund Policy</a>.</li>
           </ul>
         </div>
       </div>
@@ -192,7 +204,7 @@
 
     <section id="calculator">
       <h2>Interactive <code>slimmcp-proxy</code> Context Tax Calculator</h2>
-      <p class="sub">Estimate how much prompt context <code>slimmcp-proxy</code> saves by replacing large upstream <code>tools/list</code> payloads with 3 meta-tools (<code>1,286 B</code> / <code>322</code> tokens) plus 1-turn lookup overhead (<code>+415</code> tokens for 5 BM25 summaries + 1 lazy schema load). Verified 60-tool fixture: <code>60,185 B &rarr; 1,286 B</code> (<code>97.86%</code> initial reduction; <code>15,047 &rarr; 322</code> tok; <code>60 &times; 1,003 B + 5 B envelope</code>).</p>
+      <p class="sub">Estimate how much prompt context <code>slimmcp-proxy</code> saves by replacing large upstream <code>tools/list</code> payloads with 3 meta-tools (<code>1,286 B</code> / <code>322</code> tokens) plus <code>+415</code> incremental lookup tokens (<code>~737</code> total 1-turn tokens for 5 BM25 summaries + 1 lazy schema load). Verified 60-tool fixture: <code>60,185 B &rarr; 1,286 B</code> (<code>97.86%</code> initial reduction; <code>15,047 &rarr; 322</code> tok; <code>60 &times; 1,003 B + 5 B envelope</code>).</p>
 
       <div class="calc-grid">
         <div class="panel">
@@ -248,7 +260,7 @@
             <strong id="outCost" class="highlight">$0.88</strong>
           </div>
           <div class="calc-note" id="outBreakEven">
-            slimmcp-proxy (MIT). Net 20-turn session savings include the 1-turn lookup overhead (~415 tokens) and support stdio, Streamable-HTTP, and SSE upstreams.
+            slimmcp-proxy (MIT). Net 20-turn session savings include the 1-turn lookup overhead (322 base + 415 incremental lookup = ~737 tokens) and support stdio, Streamable-HTTP, and SSE upstreams.
           </div>
         </div>
       </div>
@@ -281,12 +293,16 @@
         <button class="copy-btn" type="button" data-copy="cmd-install">Copy</button>
         <pre id="cmd-install"># 1. Run slimmcp-proxy (MIT, Node &gt;=22.13 LTS):
 npx -y slimmcp-proxy --help
-npx -y slimmcp-proxy serve --config /path/to/mcp-servers.json
+npx -y slimmcp-proxy status
 
 # 2. Run mcp-doctor static MCP CI linter (MIT, Node &gt;=20 LTS):
 npx -y apexhive-mcp-doctor status
 
-# 3. Clone &amp; run the 60-tool benchmark from source:
+# 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
+npx -y slimquant doctor
+npx -y slimquant benchmark
+
+# 4. Clone &amp; run the 60-tool slimmcp-proxy benchmark from source:
 git clone https://github.com/apexhive-hq/slimmcp-proxy.git
 cd slimmcp-proxy/cli
 pnpm install --ignore-scripts
@@ -307,7 +323,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms.html">Terms</a> &bull; <a href="/privacy.html">Privacy</a> &bull; <a href="/refund.html">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>
@@ -322,9 +338,9 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
         Glama: <a href="https://glama.ai/mcp/servers/apexhive-hq/slimmcp-proxy" target="_blank" rel="noopener noreferrer">glama.ai</a>
       </div>
       <div class="footer-row">
-        Policies: <a href="/terms.html">Terms of Use</a> &bull;
-        <a href="/privacy.html">Privacy (Zero Telemetry)</a> &bull;
-        <a href="/refund.html">Refund Policy</a> &bull;
+        Policies: <a href="/terms">Terms of Use</a> &bull;
+        <a href="/privacy">Privacy (Zero Telemetry)</a> &bull;
+        <a href="/refund">Refund Policy</a> &bull;
         Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a>
       </div>
     </div>

@@ -11,7 +11,9 @@ import { chromium } from 'playwright';
 const ROOT_DIR = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const SITE_DIR = join(ROOT_DIR, 'site');
 const HQ_ROOT = resolve(ROOT_DIR, '..', '..');
-const PROFILE_README = resolve(ROOT_DIR, '..', 'apexhive-profile', 'README.md');
+const PROFILE_DIR = resolve(ROOT_DIR, '..', 'apexhive-profile');
+const PROFILE_README = join(PROFILE_DIR, 'README.md');
+const PROFILE_LICENSE = join(PROFILE_DIR, 'LICENSE');
 
 /**
  * Reserve an ephemeral free loopback TCP port for Wrangler Pages dev.
@@ -142,6 +144,13 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
     /60,180|97\.87%|Node (?:>=|&ge;)22 LTS/,
     `${label} must use verified 60,185 B -> 1,286 B (97.86%) and Node >=22.18 LTS figures`,
   );
+  if (mode !== 'readme') {
+    assert.doesNotMatch(
+      content,
+      /(?:terms|privacy|refund)\.html/,
+      `${label} must use clean extensionless /terms, /privacy, /refund URLs to avoid 308 redirects`,
+    );
+  }
 
   const requiredTokens =
     mode === 'full'
@@ -150,6 +159,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'zerofiat-base-checkout-kit',
           'web3-ops-automation-pack',
           'mcp-doctor',
+          'slimquant',
           'open-center-os',
           'dmarczero',
           'evalshield-copilot',
@@ -166,9 +176,9 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'bilingual EN/ZH receipts',
           '@apexhive-hq',
           'apexhive.hq@proton.me',
-          'terms.html',
-          'privacy.html',
-          'refund.html',
+          '/terms',
+          '/privacy',
+          '/refund',
         ]
       : mode === 'profile'
         ? [
@@ -176,6 +186,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
             'zerofiat-base-checkout-kit',
             'web3-ops-automation-pack',
             'mcp-doctor',
+            'slimquant',
             'open-center-os',
             'dmarczero',
             'evalshield-copilot',
@@ -185,9 +196,9 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
             'BM25',
             '@apexhive-hq',
             'apexhive.hq@proton.me',
-            'terms.html',
-            'privacy.html',
-            'refund.html',
+            '/terms',
+            '/privacy',
+            '/refund',
           ]
       : mode === 'readme'
         ? [
@@ -245,6 +256,10 @@ test('Static portfolio files satisfy 4-domain feature-first hygiene, security he
   if (existsSync(PROFILE_README)) {
     const profileMd = readFileSync(PROFILE_README, 'utf8');
     assertPortfolioHygiene(profileMd, 'apexhive-profile/README.md', 'profile');
+    assert.ok(existsSync(PROFILE_LICENSE), 'apexhive-profile/LICENSE must exist');
+    const profileLicenseTxt = readFileSync(PROFILE_LICENSE, 'utf8');
+    assert.match(profileLicenseTxt, /MIT License/);
+    assert.match(profileLicenseTxt, /Copyright \(c\) 2026 ApexHive Labs/);
   }
 
   for (const [name, src] of [
@@ -306,22 +321,22 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
   try {
     await waitForWranglerReady(`${baseUrl}/`, proc, () => logs);
 
-    // 1. HTTP endpoint & security header verification via Wrangler Pages
+    // 1. HTTP endpoint & security header verification via Wrangler Pages (no 308 redirects on clean paths)
     const [homeRes, termsRes, privacyRes, refundRes, llmsRes, robotsRes] = await Promise.all([
-      fetch(`${baseUrl}/`),
-      fetch(`${baseUrl}/terms.html`),
-      fetch(`${baseUrl}/privacy.html`),
-      fetch(`${baseUrl}/refund.html`),
-      fetch(`${baseUrl}/llms.txt`),
-      fetch(`${baseUrl}/robots.txt`),
+      fetch(`${baseUrl}/`, { redirect: 'manual' }),
+      fetch(`${baseUrl}/terms`, { redirect: 'manual' }),
+      fetch(`${baseUrl}/privacy`, { redirect: 'manual' }),
+      fetch(`${baseUrl}/refund`, { redirect: 'manual' }),
+      fetch(`${baseUrl}/llms.txt`, { redirect: 'manual' }),
+      fetch(`${baseUrl}/robots.txt`, { redirect: 'manual' }),
     ]);
 
     /** @type {Array<[string, Response]>} */
     const htmlChecks = [
       ['/', homeRes],
-      ['/terms.html', termsRes],
-      ['/privacy.html', privacyRes],
-      ['/refund.html', refundRes],
+      ['/terms', termsRes],
+      ['/privacy', privacyRes],
+      ['/refund', refundRes],
     ];
     for (const [pathLabel, res] of htmlChecks) {
       assert.equal(res.status, 200, `${pathLabel} must return 200`);
@@ -398,9 +413,12 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
     }
     assert.ok(hrefs.includes('https://evalshield-copilot.apexhive-hq.workers.dev/'));
     assert.ok(hrefs.includes('https://github.com/apexhive-hq/dmarczero'));
-    assert.ok(hrefs.includes('/terms.html'));
-    assert.ok(hrefs.includes('/privacy.html'));
-    assert.ok(hrefs.includes('/refund.html'));
+    assert.ok(hrefs.includes('/terms'));
+    assert.ok(hrefs.includes('/privacy'));
+    assert.ok(hrefs.includes('/refund'));
+    for (const href of hrefs) {
+      assert.doesNotMatch(href, /(?:terms|privacy|refund)\.html/, `Unexpected .html href: ${href}`);
+    }
 
     // Desktop zero horizontal overflow
     const desktopOverflow = await page.evaluate(() => ({
@@ -437,11 +455,11 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
     assert.ok(updatedCost > 10, `Expected updated session savings > $10, got ${updatedCostText}`);
 
     // Legal pages render cleanly
-    await page.goto(`${baseUrl}/terms.html`, { waitUntil: 'networkidle' });
+    await page.goto(`${baseUrl}/terms`, { waitUntil: 'networkidle' });
     assert.match((await page.locator('body').textContent()) ?? '', /AS IS.*ApexHive Dual Source-Available License/s);
-    await page.goto(`${baseUrl}/privacy.html`, { waitUntil: 'networkidle' });
+    await page.goto(`${baseUrl}/privacy`, { waitUntil: 'networkidle' });
     assert.match((await page.locator('body').textContent()) ?? '', /Zero Cookies/i);
-    await page.goto(`${baseUrl}/refund.html`, { waitUntil: 'networkidle' });
+    await page.goto(`${baseUrl}/refund`, { waitUntil: 'networkidle' });
     assert.match((await page.locator('body').textContent()) ?? '', /7 days/i);
 
     // Mobile 375x812 viewport zero horizontal overflow
