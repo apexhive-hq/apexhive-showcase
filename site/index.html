@@ -46,8 +46,8 @@
       <div class="stats-strip">
         <div class="stat-card">
           <div class="stat-label">AI Agent &amp; MCP Tools</div>
-          <div class="stat-val stat-val-neutral">slimmcp &bull; mcp-doctor</div>
-          <div class="stat-label">Lazy MCP schema loading, secret redaction, and static CI lint</div>
+          <div class="stat-val stat-val-neutral">slimmcp &bull; mcp-doctor &bull; mcplock &bull; burnguard</div>
+          <div class="stat-label">Lazy MCP schemas, CI lint, rug-pull locks, and spend breaker</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Payments &amp; Web3 Ops</div>
@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Seven MIT-licensed repositories for agent tooling, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Nine MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -100,6 +100,32 @@
                 <a href="https://github.com/apexhive-hq/mcp-doctor" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
                 <a href="https://www.npmjs.com/package/apexhive-mcp-doctor" target="_blank" rel="noopener noreferrer">npm</a><br />
                 <span class="muted">MIT &bull; Node &ge;20 LTS</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">AI Agent &amp; MCP Tools</span><br />
+                <strong><a href="https://github.com/apexhive-hq/mcplock" target="_blank" rel="noopener noreferrer"><code>mcplock</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Runtime SHA-256 lock and change detector for MCP tool lists (<code>mcplock.lock.json</code> + 30-day <code>node:sqlite</code> history). Fail-closes on silent rug pulls, description poisoning, stealth Unicode, dangerous new parameters, and schema drift with JSON / SARIF 2.1.0 output and a <code>stdio</code> MCP server.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/mcplock" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/mcplock" target="_blank" rel="noopener noreferrer">npm</a> &bull;
+                <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fmcplock/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">AI Agent &amp; MCP Tools</span><br />
+                <strong><a href="https://github.com/apexhive-hq/burnguard" target="_blank" rel="noopener noreferrer"><code>burnguard</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Local-first AI API and agent spend circuit breaker (<code>127.0.0.1</code> gateway + <code>node:sqlite</code> micro-USD budget ledger + <code>KILL</code> emergency switch + <code>stdio</code> MCP server). Meters OpenAI, Anthropic, and Gemini calls, detects tight request loops, enforces SSRF-checked allowlists, and trips <code>429</code> before runaway bills.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/burnguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/burnguard" target="_blank" rel="noopener noreferrer">npm</a> &bull;
+                <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fburnguard/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
             <tr>
@@ -295,8 +321,10 @@
 npx -y slimmcp-proxy --help
 npx -y slimmcp-proxy status
 
-# 2. Run mcp-doctor static MCP CI linter (MIT, Node &gt;=20 LTS):
+# 2. Run mcp-doctor, mcplock &amp; burnguard (MIT):
 npx -y apexhive-mcp-doctor status
+npx -y mcplock --demo
+npx -y burnguard --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
 npx -y slimquant doctor
@@ -323,7 +351,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>

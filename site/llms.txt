@@ -11,6 +11,14 @@
 - `mcp-doctor` (`v1.0.4`, MIT, `Node >=20 LTS`): Static CI security and context-tax linter for MCP configs and tool schemas — catches prompt-injection patterns, leaked credentials (masked secret evidence), untyped/bloated schemas, and policy violations (`A-F` score grading, isolated stdio env, SARIF 2.1.0, `--policy`, `--ci`).
   - GitHub: https://github.com/apexhive-hq/mcp-doctor
   - npm: https://www.npmjs.com/package/apexhive-mcp-doctor (`npx -y apexhive-mcp-doctor status`)
+- `mcplock` (`v1.0.0`, MIT, `Node >=24`): Runtime SHA-256 lock and change detector for MCP tool lists (`mcplock.lock.json` + 30-day `node:sqlite` history) — fail-closes on silent rug pulls, description poisoning, stealth Unicode, dangerous new parameters, and schema drift (`--ci`, JSON, SARIF 2.1.0, and `stdio` MCP server).
+  - GitHub: https://github.com/apexhive-hq/mcplock
+  - npm: https://www.npmjs.com/package/mcplock (`npx -y mcplock --demo`)
+  - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fmcplock/versions/latest
+- `burnguard` (`v1.0.0`, MIT, `Node >=24`): Local-first AI API and agent spend circuit breaker (`127.0.0.1` HTTP gateway + integer micro-USD `node:sqlite` ledger + `KILL` file + `stdio` MCP server). Meters OpenAI, Anthropic, and Gemini calls, blocks tight loops, enforces SSRF allowlists, and trips `429` before runaway bills.
+  - GitHub: https://github.com/apexhive-hq/burnguard
+  - npm: https://www.npmjs.com/package/burnguard (`npx -y burnguard --demo`)
+  - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fburnguard/versions/latest
 
 ## Payments & Web3 Ops
 - `zerofiat-base-checkout-kit` (`v2.1.2`, MIT, `Node >=22.18 LTS`): Non-custodial Base Mainnet USDC (`eip155:8453`) payment verification on Cloudflare Workers with EOA (`EIP-191`) + Smart Wallet (`ERC-1271` / `EIP-6492`) signature proofs, scoped `TxClaimLockDO` anti-replay locks (`409` on replay), and offline Ed25519 receipts.
@@ -38,6 +46,8 @@
 npx -y slimmcp-proxy --help
 npx -y slimmcp-proxy status
 npx -y apexhive-mcp-doctor status
+npx -y mcplock --demo
+npx -y burnguard --demo
 npx -y slimquant doctor
 ```
 

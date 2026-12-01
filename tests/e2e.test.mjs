@@ -156,9 +156,11 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
     mode === 'full'
       ? [
           'slimmcp-proxy',
+          'mcp-doctor',
+          'mcplock',
+          'burnguard',
           'zerofiat-base-checkout-kit',
           'web3-ops-automation-pack',
-          'mcp-doctor',
           'slimquant',
           'open-center-os',
           'dmarczero',
@@ -183,9 +185,11 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
       : mode === 'profile'
         ? [
             'slimmcp-proxy',
+            'mcp-doctor',
+            'mcplock',
+            'burnguard',
             'zerofiat-base-checkout-kit',
             'web3-ops-automation-pack',
-            'mcp-doctor',
             'slimquant',
             'open-center-os',
             'dmarczero',
