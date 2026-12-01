@@ -13,7 +13,7 @@
   - npm: https://www.npmjs.com/package/apexhive-mcp-doctor (`npx -y apexhive-mcp-doctor status`)
 - `mcplock` (`v1.0.0`, MIT, `Node >=24`): Runtime SHA-256 lock and change detector for MCP tool lists (`mcplock.lock.json` + 30-day `node:sqlite` history) — fail-closes on silent rug pulls, description poisoning, stealth Unicode, dangerous new parameters, and schema drift (`--ci`, JSON, SARIF 2.1.0, and `stdio` MCP server).
   - GitHub: https://github.com/apexhive-hq/mcplock
-  - npm: https://www.npmjs.com/package/mcplock (`npx -y mcplock --demo`)
+  - npm: https://www.npmjs.com/package/@apexhive.hq/mcplock (`npx -y @apexhive.hq/mcplock --demo`)
   - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fmcplock/versions/latest
 - `burnguard` (`v1.0.0`, MIT, `Node >=24`): Local-first AI API and agent spend circuit breaker (`127.0.0.1` HTTP gateway + integer micro-USD `node:sqlite` ledger + `KILL` file + `stdio` MCP server). Meters OpenAI, Anthropic, and Gemini calls, blocks tight loops, enforces SSRF allowlists, and trips `429` before runaway bills.
   - GitHub: https://github.com/apexhive-hq/burnguard
@@ -46,7 +46,7 @@
 npx -y slimmcp-proxy --help
 npx -y slimmcp-proxy status
 npx -y apexhive-mcp-doctor status
-npx -y mcplock --demo
+npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
 npx -y slimquant doctor
 ```

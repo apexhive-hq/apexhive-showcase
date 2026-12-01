@@ -110,7 +110,7 @@
               <td>Runtime SHA-256 lock and change detector for MCP tool lists (<code>mcplock.lock.json</code> + 30-day <code>node:sqlite</code> history). Fail-closes on silent rug pulls, description poisoning, stealth Unicode, dangerous new parameters, and schema drift with JSON / SARIF 2.1.0 output and a <code>stdio</code> MCP server.</td>
               <td>
                 <a href="https://github.com/apexhive-hq/mcplock" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
-                <a href="https://www.npmjs.com/package/mcplock" target="_blank" rel="noopener noreferrer">npm</a> &bull;
+                <a href="https://www.npmjs.com/package/@apexhive.hq/mcplock" target="_blank" rel="noopener noreferrer">npm</a> &bull;
                 <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fmcplock/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
                 <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
@@ -323,7 +323,7 @@ npx -y slimmcp-proxy status
 
 # 2. Run mcp-doctor, mcplock &amp; burnguard (MIT):
 npx -y apexhive-mcp-doctor status
-npx -y mcplock --demo
+npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
