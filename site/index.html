@@ -46,8 +46,8 @@
       <div class="stats-strip">
         <div class="stat-card">
           <div class="stat-label">AI Agent &amp; MCP Tools</div>
-          <div class="stat-val stat-val-neutral">slimmcp &bull; mcp-doctor &bull; mcplock &bull; burnguard</div>
-          <div class="stat-label">Lazy MCP schemas, CI lint, rug-pull locks, and spend breaker</div>
+          <div class="stat-val stat-val-neutral">slimmcp &bull; mcp-doctor &bull; mcplock &bull; burnguard &bull; skillcurator</div>
+          <div class="stat-label">Lazy MCP schemas, CI lint, rug-pull locks, spend breaker, and skill curation</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">Payments &amp; Web3 Ops</div>
@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Nine MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Ten MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -125,6 +125,19 @@
                 <a href="https://github.com/apexhive-hq/burnguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
                 <a href="https://www.npmjs.com/package/burnguard" target="_blank" rel="noopener noreferrer">npm</a> &bull;
                 <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fburnguard/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">AI Agent &amp; MCP Tools</span><br />
+                <strong><a href="https://github.com/apexhive-hq/skillcurator" target="_blank" rel="noopener noreferrer"><code>skillcurator</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Human-gated distillation, cold edge-case vault, and swarm governance for <code>agentskills.io</code> <code>SKILL.md</code> skills (<code>node:sqlite</code> Inbox Ledger + secret/path linter + English subagent-isolated Prompt Pack + <code>stdio</code> MCP server). Keeps rare fixes out of startup context while preventing context rot.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/skillcurator" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/skillcurator" target="_blank" rel="noopener noreferrer">npm</a> &bull;
+                <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fskillcurator/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
                 <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
@@ -321,10 +334,11 @@
 npx -y slimmcp-proxy --help
 npx -y slimmcp-proxy status
 
-# 2. Run mcp-doctor, mcplock &amp; burnguard (MIT):
+# 2. Run mcp-doctor, mcplock, burnguard &amp; skillcurator (MIT):
 npx -y apexhive-mcp-doctor status
 npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
+npx -y skillcurator --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
 npx -y slimquant doctor
@@ -351,7 +365,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>

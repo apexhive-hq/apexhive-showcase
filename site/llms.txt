@@ -19,6 +19,10 @@
   - GitHub: https://github.com/apexhive-hq/burnguard
   - npm: https://www.npmjs.com/package/burnguard (`npx -y burnguard --demo`)
   - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fburnguard/versions/latest
+- `skillcurator` (`v1.0.0`, MIT, `Node >=24`): Human-gated distillation, cold edge-case vault, and swarm governance for `agentskills.io` `SKILL.md` skills (`node:sqlite` Inbox Ledger + secret/path linter + duplicate check + subagent-isolated English Prompt Pack + `stdio` MCP server). Separates `active`, `vault`, and `policy` tiers with `--approve` fail-closed promotion.
+  - GitHub: https://github.com/apexhive-hq/skillcurator
+  - npm: https://www.npmjs.com/package/skillcurator (`npx -y skillcurator --demo`)
+  - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fskillcurator/versions/latest
 
 ## Payments & Web3 Ops
 - `zerofiat-base-checkout-kit` (`v2.1.2`, MIT, `Node >=22.18 LTS`): Non-custodial Base Mainnet USDC (`eip155:8453`) payment verification on Cloudflare Workers with EOA (`EIP-191`) + Smart Wallet (`ERC-1271` / `EIP-6492`) signature proofs, scoped `TxClaimLockDO` anti-replay locks (`409` on replay), and offline Ed25519 receipts.
@@ -48,6 +52,7 @@ npx -y slimmcp-proxy status
 npx -y apexhive-mcp-doctor status
 npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
+npx -y skillcurator --demo
 npx -y slimquant doctor
 ```
 
