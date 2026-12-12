@@ -160,6 +160,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'mcplock',
           'burnguard',
           'skillcurator',
+          'linkrot-guard',
           'zerofiat-base-checkout-kit',
           'web3-ops-automation-pack',
           'slimquant',
