@@ -23,6 +23,9 @@
   - GitHub: https://github.com/apexhive-hq/skillcurator
   - npm: https://www.npmjs.com/package/skillcurator (`npx -y skillcurator --demo`)
   - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fskillcurator/versions/latest
+- `openapi-slim` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI (`slim`) with a built-in YAML 1.2 parser that compresses OpenAPI 3.0/3.1 specs into a slim LLM endpoint catalog, strips verbose prose and `x-` clutter, collapses cyclic `$ref`s safely, and reports exact UTF-8 byte & estimated token reduction.
+  - GitHub: https://github.com/apexhive-hq/openapi-slim
+  - npm: https://www.npmjs.com/package/openapi-slim (`npx -y openapi-slim --demo`)
 
 ## Payments & Web3 Ops
 - `zerofiat-base-checkout-kit` (`v2.1.2`, MIT, `Node >=22.18 LTS`): Non-custodial Base Mainnet USDC (`eip155:8453`) payment verification on Cloudflare Workers with EOA (`EIP-191`) + Smart Wallet (`ERC-1271` / `EIP-6492`) signature proofs, scoped `TxClaimLockDO` anti-replay locks (`409` on replay), and offline Ed25519 receipts.
@@ -56,6 +59,7 @@ npx -y apexhive-mcp-doctor status
 npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
 npx -y skillcurator --demo
+npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 npx -y slimquant doctor
 ```

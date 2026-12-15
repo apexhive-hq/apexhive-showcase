@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Eleven MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, link integrity, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Twelve MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, OpenAPI context compression, link integrity, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -138,6 +138,18 @@
                 <a href="https://github.com/apexhive-hq/skillcurator" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
                 <a href="https://www.npmjs.com/package/skillcurator" target="_blank" rel="noopener noreferrer">npm</a> &bull;
                 <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fskillcurator/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">AI Agent &amp; MCP Tools</span><br />
+                <strong><a href="https://github.com/apexhive-hq/openapi-slim" target="_blank" rel="noopener noreferrer"><code>openapi-slim</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Zero-dependency offline CLI (<code>slim</code>) with a built-in YAML 1.2 parser that compresses OpenAPI 3.0/3.1 specs into a slim LLM endpoint catalog. Strips verbose prose and vendor extensions, collapses cyclic <code>$ref</code>s safely, and reports exact UTF-8 byte &amp; estimated token reduction.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/openapi-slim" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/openapi-slim" target="_blank" rel="noopener noreferrer">npm</a><br />
                 <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
@@ -346,11 +358,12 @@
 npx -y slimmcp-proxy --help
 npx -y slimmcp-proxy status
 
-# 2. Run mcp-doctor, mcplock, burnguard &amp; skillcurator (MIT):
+# 2. Run mcp-doctor, mcplock, burnguard, skillcurator, openapi-slim &amp; linkrot-guard (MIT):
 npx -y apexhive-mcp-doctor status
 npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
 npx -y skillcurator --demo
+npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
@@ -378,7 +391,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>linkrot-guard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>
