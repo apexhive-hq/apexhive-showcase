@@ -161,6 +161,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'burnguard',
           'skillcurator',
           'chatatlas',
+          'portlobby',
           'openapi-slim',
           'linkrot-guard',
           'cassette-guard',
