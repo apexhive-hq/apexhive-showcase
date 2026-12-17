@@ -30,6 +30,7 @@
 - `portlobby` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency local multi-port service lobby dashboard (`127.0.0.1` only, DNS-rebinding & CSRF guards), read-only workspace & launcher script hazard scanner (`scan` / `lobby_scan_workspace`), `--dry-run` preflight + `modules.json.bak` backups, loopback `shutdownUrl` / PID-scoped safe start-stop, bundled `SKILL.md`, and `stdio` MCP server.
   - GitHub: https://github.com/apexhive-hq/portlobby
   - npm: https://www.npmjs.com/package/portlobby (`npx -y portlobby --demo`)
+  - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fportlobby/versions/latest
 - `openapi-slim` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI (`slim`) with a built-in YAML 1.2 parser that compresses OpenAPI 3.0/3.1 specs into a slim LLM endpoint catalog, strips verbose prose and `x-` clutter, collapses cyclic `$ref`s safely, and reports exact UTF-8 byte & estimated token reduction.
   - GitHub: https://github.com/apexhive-hq/openapi-slim
   - npm: https://www.npmjs.com/package/openapi-slim (`npx -y openapi-slim --demo`)
