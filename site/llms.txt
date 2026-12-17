@@ -42,6 +42,9 @@
 - `linkrot-guard` (`v1.0.0`, MIT, `Node >=24`): Local-first link integrity CLI checking supplied links across HTML, Markdown, sitemaps, URL lists, CSV, and read-only SQLite files — catches 4xx/5xx dead links, broken fragment anchors, and redirect cycles with `--ci`, JSON output, and fail-closed SSRF guardrails on opt-in `--live` checks.
   - GitHub: https://github.com/apexhive-hq/linkrot-guard
   - npm: https://www.npmjs.com/package/linkrot-guard (`npx -y linkrot-guard --demo`)
+- `cassette-guard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI scanning recorded HTTP test fixtures (`HAR 1.2`, `nock.back`, Ruby `VCR` / `VCR.py` YAML, and `Polly.js`) for unmasked credentials, URL userinfo, sensitive query keys, and local paths with redacted output and zero traffic replay.
+  - GitHub: https://github.com/apexhive-hq/cassette-guard
+  - npm: https://www.npmjs.com/package/cassette-guard (`npx -y cassette-guard --demo`)
 
 ## Trading Risk Control
 - `slimquant` (`v1.0.2`, MIT, `Node >=22.13 LTS`): Non-advisory deterministic quantitative risk gate, purged walk-forward backtester, Brier hash-chained `node:sqlite` ledger, TradingView Pine Script v6 exporter, and stdio MCP server with opt-in LLM synthesis (zero automated order placement).
@@ -61,6 +64,7 @@ npx -y burnguard --demo
 npx -y skillcurator --demo
 npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
+npx -y cassette-guard --demo
 npx -y slimquant doctor
 ```
 

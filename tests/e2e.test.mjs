@@ -162,6 +162,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'skillcurator',
           'openapi-slim',
           'linkrot-guard',
+          'cassette-guard',
           'zerofiat-base-checkout-kit',
           'web3-ops-automation-pack',
           'slimquant',
