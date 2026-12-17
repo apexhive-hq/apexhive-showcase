@@ -23,6 +23,10 @@
   - GitHub: https://github.com/apexhive-hq/skillcurator
   - npm: https://www.npmjs.com/package/skillcurator (`npx -y skillcurator --demo`)
   - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fskillcurator/versions/latest
+- `chatatlas` (`v1.0.0`, MIT, `Node >=24`): Local-first unified search, topic evolution markers (`start`/`evolved`/`jump`/`return`), and `A -> B -> C -> A` stitching across 10 AI chat & coding agent formats (`node:sqlite` + FTS5 + `.zip`). Enforces `--scope` account isolation, fail-closed MCP secret redaction, and optional loopback Ollama / LM Studio embeddings.
+  - GitHub: https://github.com/apexhive-hq/chatatlas
+  - npm: https://www.npmjs.com/package/chatatlas (`npx -y chatatlas --demo`)
+  - Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fchatatlas/versions/latest
 - `openapi-slim` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI (`slim`) with a built-in YAML 1.2 parser that compresses OpenAPI 3.0/3.1 specs into a slim LLM endpoint catalog, strips verbose prose and `x-` clutter, collapses cyclic `$ref`s safely, and reports exact UTF-8 byte & estimated token reduction.
   - GitHub: https://github.com/apexhive-hq/openapi-slim
   - npm: https://www.npmjs.com/package/openapi-slim (`npx -y openapi-slim --demo`)
@@ -62,6 +66,7 @@ npx -y apexhive-mcp-doctor status
 npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
 npx -y skillcurator --demo
+npx -y chatatlas --demo
 npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 npx -y cassette-guard --demo

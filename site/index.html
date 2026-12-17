@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Thirteen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, OpenAPI context compression, fixture credential hygiene, link integrity, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Fourteen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -138,6 +138,19 @@
                 <a href="https://github.com/apexhive-hq/skillcurator" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
                 <a href="https://www.npmjs.com/package/skillcurator" target="_blank" rel="noopener noreferrer">npm</a> &bull;
                 <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fskillcurator/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">AI Agent &amp; MCP Tools</span><br />
+                <strong><a href="https://github.com/apexhive-hq/chatatlas" target="_blank" rel="noopener noreferrer"><code>chatatlas</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Local-first unified search, topic evolution markers (<code>start</code> / <code>evolved</code> / <code>jump</code> / <code>return</code>), and <code>A &rarr; B &rarr; C &rarr; A</code> thread stitching across 10 AI chat &amp; agent formats (<code>node:sqlite</code> + FTS5 + <code>.zip</code>). Enforces <code>--scope</code> account isolation, fail-closed MCP secret redaction, and optional loopback Ollama / LM Studio embeddings.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/chatatlas" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/chatatlas" target="_blank" rel="noopener noreferrer">npm</a> &bull;
+                <a href="https://registry.modelcontextprotocol.io/v0.1/servers/io.github.apexhive-hq%2Fchatatlas/versions/latest" target="_blank" rel="noopener noreferrer">MCP Registry</a><br />
                 <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
@@ -375,6 +388,7 @@ npx -y apexhive-mcp-doctor status
 npx -y @apexhive.hq/mcplock --demo
 npx -y burnguard --demo
 npx -y skillcurator --demo
+npx -y chatatlas --demo
 npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 npx -y cassette-guard --demo
@@ -404,7 +418,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>chatatlas</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>

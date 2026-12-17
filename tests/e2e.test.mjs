@@ -160,6 +160,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'mcplock',
           'burnguard',
           'skillcurator',
+          'chatatlas',
           'openapi-slim',
           'linkrot-guard',
           'cassette-guard',
