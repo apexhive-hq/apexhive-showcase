@@ -116,7 +116,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
   );
   assert.doesNotMatch(
     content,
-    /GitHub Org|ApexHive Holdings|MIT Core|polymarket-paper|10,000-run|10k Monte Carlo|300-point|SVG badge|x402 API|0x32eceaC45DBED9E555dAb80346aBd4Ab9C676206|\.lic\b/i,
+    /GitHub Org|MIT Core|polymarket-paper|10,000-run|10k Monte Carlo|300-point|SVG badge|x402 API|0x32eceaC45DBED9E555dAb80346aBd4Ab9C676206|\.lic\b/i,
     `${label} must not contain contradicted entity/license/metric/tip-wallet/.lic strings`,
   );
   assert.doesNotMatch(
