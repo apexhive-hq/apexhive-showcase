@@ -53,6 +53,9 @@
 - `cassette-guard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI scanning recorded HTTP test fixtures (`HAR 1.2`, `nock.back`, Ruby `VCR` / `VCR.py` YAML, and `Polly.js`) for unmasked credentials, URL userinfo, sensitive query keys, and local paths with redacted output and zero traffic replay.
   - GitHub: https://github.com/apexhive-hq/cassette-guard
   - npm: https://www.npmjs.com/package/cassette-guard (`npx -y cassette-guard --demo`)
+- `pathguard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI scanning Git-tracked and local file trees for Windows and cross-platform unsafe paths — reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1-9`, `LPT1-9`), illegal characters, trailing dots or spaces, `MAX_PATH` over-long paths, and same-directory case conflicts (report-only, zero network).
+  - GitHub: https://github.com/apexhive-hq/pathguard
+  - npm: https://www.npmjs.com/package/pathguard (`npx -y pathguard --demo`)
 
 ## Trading Risk Control
 - `slimquant` (`v1.0.2`, MIT, `Node >=22.13 LTS`): Non-advisory deterministic quantitative risk gate, purged walk-forward backtester, Brier hash-chained `node:sqlite` ledger, TradingView Pine Script v6 exporter, and stdio MCP server with opt-in LLM synthesis (zero automated order placement).
@@ -75,6 +78,7 @@ npx -y portlobby --demo
 npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 npx -y cassette-guard --demo
+npx -y pathguard --demo
 npx -y slimquant doctor
 ```
 
