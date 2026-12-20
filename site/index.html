@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Fourteen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Seventeen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path and inbound-bind checks, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -212,6 +212,18 @@
               <td>
                 <a href="https://github.com/apexhive-hq/pathguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
                 <a href="https://www.npmjs.com/package/pathguard" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">Operations &amp; Web Hygiene</span><br />
+                <strong><a href="https://github.com/apexhive-hq/bindguard" target="_blank" rel="noopener noreferrer"><code>bindguard</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Zero-dependency static inbound-bind checker for local and demo servers. Reports <code>listen()</code> calls missing a host, <code>0.0.0.0</code> / <code>::</code> wildcard binds, Vite/webpack <code>host: true</code>, and <code>vite --host</code> package scripts. Leaves <code>listen(0)</code> allowed and supports <code>bindguard-ignore</code> exemptions.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/bindguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/bindguard" target="_blank" rel="noopener noreferrer">npm</a><br />
                 <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
@@ -419,6 +431,7 @@ npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 npx -y cassette-guard --demo
 npx -y pathguard --demo
+npx -y bindguard --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
 npx -y slimquant doctor
@@ -445,7 +458,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>chatatlas</code>, <code>portlobby</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>pathguard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>chatatlas</code>, <code>portlobby</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>pathguard</code>, <code>bindguard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>

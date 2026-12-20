@@ -56,6 +56,9 @@
 - `pathguard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI scanning Git-tracked and local file trees for Windows and cross-platform unsafe paths — reserved device names (`CON`, `PRN`, `AUX`, `NUL`, `COM1-9`, `LPT1-9`), illegal characters, trailing dots or spaces, `MAX_PATH` over-long paths, and same-directory case conflicts (report-only, zero network).
   - GitHub: https://github.com/apexhive-hq/pathguard
   - npm: https://www.npmjs.com/package/pathguard (`npx -y pathguard --demo`)
+- `bindguard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency static inbound-bind checker for local and demo servers — flags `listen()` calls missing a host, `0.0.0.0` / `::` wildcard binds, Vite/webpack `host: true`, and `vite --host` package scripts while allowing `listen(0)` and `bindguard-ignore` exemptions.
+  - GitHub: https://github.com/apexhive-hq/bindguard
+  - npm: https://www.npmjs.com/package/bindguard (`npx -y bindguard --demo`)
 
 ## Trading Risk Control
 - `slimquant` (`v1.0.2`, MIT, `Node >=22.13 LTS`): Non-advisory deterministic quantitative risk gate, purged walk-forward backtester, Brier hash-chained `node:sqlite` ledger, TradingView Pine Script v6 exporter, and stdio MCP server with opt-in LLM synthesis (zero automated order placement).
@@ -79,6 +82,7 @@ npx -y openapi-slim --demo
 npx -y linkrot-guard --demo
 npx -y cassette-guard --demo
 npx -y pathguard --demo
+npx -y bindguard --demo
 npx -y slimquant doctor
 ```
 
