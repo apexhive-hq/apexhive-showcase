@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Seventeen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path and inbound-bind checks, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Eighteen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path, inbound-bind, and native-addon checks, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
 
       <div class="table-wrap">
         <table>
@@ -224,6 +224,18 @@
               <td>
                 <a href="https://github.com/apexhive-hq/bindguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
                 <a href="https://www.npmjs.com/package/bindguard" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">Operations &amp; Web Hygiene</span><br />
+                <strong><a href="https://github.com/apexhive-hq/nativelock" target="_blank" rel="noopener noreferrer"><code>nativelock</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Zero-dependency offline CLI auditing <code>package.json</code> and lockfiles (<code>package-lock.json</code>, <code>pnpm-lock.yaml</code>, <code>yarn.lock</code>) for dependencies requiring a local C/C++ toolchain (<code>node-gyp</code>, <code>binding.gyp</code>, or known native addons). Allows official prebuilt binaries such as <code>esbuild</code>, <code>workerd</code>, and Playwright.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/nativelock" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/nativelock" target="_blank" rel="noopener noreferrer">npm</a><br />
                 <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
@@ -432,6 +444,7 @@ npx -y linkrot-guard --demo
 npx -y cassette-guard --demo
 npx -y pathguard --demo
 npx -y bindguard --demo
+npx -y nativelock --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
 npx -y slimquant doctor
@@ -458,7 +471,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>chatatlas</code>, <code>portlobby</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>pathguard</code>, <code>bindguard</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>chatatlas</code>, <code>portlobby</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>pathguard</code>, <code>bindguard</code>, <code>nativelock</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
       </div>
     </section>
   </main>

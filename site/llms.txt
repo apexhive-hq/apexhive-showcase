@@ -59,6 +59,9 @@
 - `bindguard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency static inbound-bind checker for local and demo servers — flags `listen()` calls missing a host, `0.0.0.0` / `::` wildcard binds, Vite/webpack `host: true`, and `vite --host` package scripts while allowing `listen(0)` and `bindguard-ignore` exemptions.
   - GitHub: https://github.com/apexhive-hq/bindguard
   - npm: https://www.npmjs.com/package/bindguard (`npx -y bindguard --demo`)
+- `nativelock` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI auditing `package.json` and lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`) for dependencies requiring a local C/C++ toolchain (`node-gyp`, `binding.gyp`, or known native addons) while allowing official prebuilt binaries (`esbuild`, `workerd`, Playwright).
+  - GitHub: https://github.com/apexhive-hq/nativelock
+  - npm: https://www.npmjs.com/package/nativelock (`npx -y nativelock --demo`)
 
 ## Trading Risk Control
 - `slimquant` (`v1.0.2`, MIT, `Node >=22.13 LTS`): Non-advisory deterministic quantitative risk gate, purged walk-forward backtester, Brier hash-chained `node:sqlite` ledger, TradingView Pine Script v6 exporter, and stdio MCP server with opt-in LLM synthesis (zero automated order placement).
@@ -83,6 +86,7 @@ npx -y linkrot-guard --demo
 npx -y cassette-guard --demo
 npx -y pathguard --demo
 npx -y bindguard --demo
+npx -y nativelock --demo
 npx -y slimquant doctor
 ```
 

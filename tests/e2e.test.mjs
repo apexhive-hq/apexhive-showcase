@@ -167,6 +167,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'cassette-guard',
           'pathguard',
           'bindguard',
+          'nativelock',
           'zerofiat-base-checkout-kit',
           'web3-ops-automation-pack',
           'slimquant',
