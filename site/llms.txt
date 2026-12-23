@@ -67,9 +67,9 @@
 - `slimquant` (`v1.0.2`, MIT, `Node >=22.13 LTS`): Non-advisory deterministic quantitative risk gate, purged walk-forward backtester, Brier hash-chained `node:sqlite` ledger, TradingView Pine Script v6 exporter, and stdio MCP server with opt-in LLM synthesis (zero automated order placement).
   - GitHub: https://github.com/apexhive-hq/slimquant
   - npm: https://www.npmjs.com/package/slimquant (`npx -y slimquant doctor`)
-- `evalshield-copilot` (`v3.0.4`, ApexHive Dual Source-Available License — Solo local use: Free · Team: $99 USDC · Enterprise: $499 USDC): Read-only prop-firm and futures risk shield with 6 core modules: Drawdown Guard (Topstep, Apex, MFFU, FTMO 1&2-Step, Tradeify), Cross-Market Sizer (`ES/NQ/GC/CL`, `XAUUSD`, FX, `BTC/ETH/SOL` incl. `SOL-PERP`), Portfolio Anti-Hedge Check, Trade Journal (`node:sqlite`), Macro Event Calendar (2026-2027 Fed FOMC / BLS CPI / BLS NFP + US DST accuracy + Hyperliquid/Polymarket 15s brief), and 25,000-run Monte Carlo + fail-closed BYO Cloudflare Worker alert webhook (`deploy/cloudflare-byo/`) with DNS-validated IPv4/IPv6 SSRF protection. Zero broker API keys and zero automated order placement.
+- `evalshield-copilot` (`v3.1.0`, MIT, `Node >=24`): Read-only prop-firm and futures risk shield with 6 core modules: Drawdown Guard (Topstep, Apex, MFFU, FTMO 1&2-Step, Tradeify), Cross-Market Sizer (`ES/NQ/GC/CL`, `XAUUSD`, FX, `BTC/ETH/SOL` incl. `SOL-PERP`), Portfolio Anti-Hedge Check, Trade Journal (`node:sqlite`), Macro Event Calendar (2026-2027 Fed FOMC / BLS CPI / BLS NFP + US DST accuracy + Hyperliquid/Polymarket 15s brief), and 25,000-run Monte Carlo + self-hosted BYO Cloudflare Worker alert webhook (`deploy/cloudflare-byo/`) with DNS-validated IPv4/IPv6 SSRF protection. Zero broker API keys and zero automated order placement.
   - Live App: https://evalshield-copilot.apexhive-hq.workers.dev/
-  - GitHub (ApexHive Dual Source-Available License): https://github.com/apexhive-hq/evalshield-copilot
+  - GitHub (MIT): https://github.com/apexhive-hq/evalshield-copilot
 
 ## Quick Start
 ```bash
@@ -95,5 +95,5 @@ npx -y slimquant doctor
 - GitHub Portfolio (@apexhive-hq): https://github.com/apexhive-hq
 - Terms: https://apexhive-showcase.pages.dev/terms
 - Privacy (Zero Telemetry / Zero Cookies): https://apexhive-showcase.pages.dev/privacy
-- Refund Policy (EvalShield Copilot): https://apexhive-showcase.pages.dev/refund
+- Donate (optional public crypto addresses): https://apexhive-showcase.pages.dev/donate
 - Support: apexhive.hq@proton.me

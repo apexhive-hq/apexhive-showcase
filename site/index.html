@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Eighteen MIT-licensed repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path, inbound-bind, and native-addon checks, payment verification, operations, email defense, and quant risk gates, alongside EvalShield Copilot for read-only prop-firm &amp; futures risk control.</p>
+      <p class="sub">Nineteen MIT-licensed open-source repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path, inbound-bind, and native-addon checks, payment verification, operations, email defense, and read-only trading risk analysis.</p>
 
       <div class="table-wrap">
         <table>
@@ -302,38 +302,38 @@
     </section>
 
     <section id="evalshield">
-      <h2>Trading Risk Control &mdash; EvalShield Copilot (<code>v3.0.4</code>)</h2>
+      <h2>Trading Risk Control &mdash; EvalShield Copilot (<code>v3.1.0</code>)</h2>
       <p class="sub"><strong>EvalShield Copilot &mdash; Read-Only Prop-Firm &amp; Futures Risk Shield</strong>. Calculates drawdown limits, position sizing, cross-account hedging, and macro blackouts locally or on Cloudflare without broker API keys or automated order placement.</p>
 
       <div class="cards-2">
         <div class="panel">
-          <span class="tag tag-cloud">Trading Risk Control &bull; Read-Only</span>
-          <h3><code>evalshield-copilot</code> (<code>v3.0.4</code>)</h3>
+          <span class="tag tag-cloud">Trading Risk Control &bull; Read-Only &bull; MIT</span>
+          <h3><code>evalshield-copilot</code> (<code>v3.1.0</code>)</h3>
           <ul class="list-clean">
             <li><strong>Drawdown Guard:</strong> Trailing, EOD, and static drawdown checks for Topstep, Apex, MFFU, FTMO (1&amp;2-Step), and Tradeify rules.</li>
             <li><strong>Cross-Market Sizer:</strong> Position sizing and cost drag across CME Futures (<code>ES/NQ/GC/CL</code>), Gold (<code>XAUUSD</code>), FX, and Crypto Perps (<code>BTC/ETH/SOL</code> incl. <code>SOL-PERP</code>).</li>
             <li><strong>Portfolio Anti-Hedge Check:</strong> Detects cross-account offsetting positions and correlated beta exposure before entry.</li>
             <li><strong>Trade Journal:</strong> Local <code>node:sqlite</code> pre-trade thesis log and broker CSV import/export.</li>
             <li><strong>Macro Event Calendar:</strong> Verified <code>2026&ndash;2027</code> Fed FOMC, BLS CPI, and BLS NFP blackout schedule with US DST accuracy plus 15s Hyperliquid/Polymarket briefs.</li>
-            <li><strong>25,000-Run Monte Carlo &amp; Alert Webhook:</strong> Risk-of-ruin simulator plus fail-closed BYO Cloudflare Worker (<code>deploy/cloudflare-byo/</code>) and DNS-validated IPv4/IPv6 SSRF protection.</li>
+            <li><strong>25,000-Run Monte Carlo &amp; Alert Webhook:</strong> Risk-of-ruin simulator plus self-hosted BYO Cloudflare Worker (<code>deploy/cloudflare-byo/</code>) and DNS-validated IPv4/IPv6 SSRF protection.</li>
           </ul>
           <div class="cta-row cta-row-spaced">
             <a class="btn btn-primary" href="https://evalshield-copilot.apexhive-hq.workers.dev/" target="_blank" rel="noopener noreferrer">Open EvalShield Copilot</a>
             <a class="btn" href="https://github.com/apexhive-hq/evalshield-copilot" target="_blank" rel="noopener noreferrer">Inspect Source</a>
+            <a class="btn" href="/donate">Donate</a>
           </div>
         </div>
 
         <div class="panel">
-          <span class="tag">Licensing &amp; Entitlements</span>
-          <h3>ApexHive Dual Source-Available License</h3>
+          <span class="tag">Open Source License</span>
+          <h3>MIT License</h3>
           <p class="muted">
-            Solo local use: Free &middot; Team: $99 USDC &middot; Enterprise: $499 USDC
+            Free &amp; open-source under the MIT License. Strictly read-only risk math with zero broker credentials and zero automated order placement.
           </p>
           <ul class="list-clean">
-            <li><strong>Solo Personal (1 person):</strong> Free for local CLI/Web risk evaluation, public <code>25,000</code>-run sandbox, and self-hosted <code>deploy/cloudflare-byo/</code> alerts.</li>
-            <li><strong>Team (2&ndash;99 seats):</strong> <code>99 USDC</code> one-time Base Mainnet USDC checkout issuing an Ed25519 entitlement (<code>EVALSHIELD-PRO-v1</code> token + <code>evalshield-copilot-entitlement.json</code> + HTML certificate) and hosted relay access.</li>
-            <li><strong>Enterprise (100+ seats):</strong> <code>499 USDC</code> one-time Base USDC license covering organization-wide seats and redistribution rights.</li>
-            <li><strong>Policies:</strong> Strictly read-only risk math; see <a href="/terms">Terms</a> and <a href="/refund">Refund Policy</a>.</li>
+            <li>Use, modify, and self-host freely for personal, team, or organization risk analysis.</li>
+            <li>Self-host 24/7 Telegram/Discord alerts with <code>deploy/cloudflare-byo/</code> on your own Cloudflare account.</li>
+            <li>Read-only analytics only; see <a href="/terms">Terms</a> and <a href="/privacy">Privacy</a>.</li>
           </ul>
         </div>
       </div>
@@ -471,7 +471,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> <code>slimmcp-proxy</code>, <code>mcp-doctor</code>, <code>mcplock</code>, <code>burnguard</code>, <code>skillcurator</code>, <code>chatatlas</code>, <code>portlobby</code>, <code>openapi-slim</code>, <code>linkrot-guard</code>, <code>cassette-guard</code>, <code>pathguard</code>, <code>bindguard</code>, <code>nativelock</code>, <code>slimquant</code>, <code>zerofiat-base-checkout-kit</code>, <code>web3-ops-automation-pack</code>, <code>open-center-os</code>, and <code>dmarczero</code> are MIT-licensed open source; commercial team/enterprise licensing applies to <code>evalshield-copilot</code>. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/refund">Refund Policy</a>.
+        <strong>Support &amp; Policies:</strong> All nineteen repositories (including <code>evalshield-copilot</code>) are MIT-licensed open source. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/donate">Donate</a>.
       </div>
     </section>
   </main>
@@ -488,7 +488,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       <div class="footer-row">
         Policies: <a href="/terms">Terms of Use</a> &bull;
         <a href="/privacy">Privacy (Zero Telemetry)</a> &bull;
-        <a href="/refund">Refund Policy</a> &bull;
+        <a href="/donate">Donate</a> &bull;
         Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a>
       </div>
     </div>

@@ -1,4 +1,20 @@
 (function () {
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      const targetId = btn.getAttribute("data-copy");
+      const pre = targetId ? document.getElementById(targetId) : null;
+      if (!pre) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText((pre.textContent || "").trim()).then(function () {
+          btn.textContent = "Copied";
+          setTimeout(function () {
+            btn.textContent = "Copy";
+          }, 1500);
+        });
+      }
+    });
+  });
+
   const FIXED_BYTES = 1286;
   const FIXED_TOKENS = Math.ceil(FIXED_BYTES / 4); // 322
   const RAW_ENVELOPE_BYTES = 5; // JSON tools/list envelope framing matching 60,185 B verified fixture
@@ -53,20 +69,4 @@
     el.addEventListener("change", updateCalc);
   });
   updateCalc();
-
-  document.querySelectorAll(".copy-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      const targetId = btn.getAttribute("data-copy");
-      const pre = targetId ? document.getElementById(targetId) : null;
-      if (!pre) return;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(pre.textContent || "").then(function () {
-          btn.textContent = "Copied";
-          setTimeout(function () {
-            btn.textContent = "Copy";
-          }, 1500);
-        });
-      }
-    });
-  });
 })();

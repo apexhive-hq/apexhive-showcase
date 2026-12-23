@@ -116,8 +116,8 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
   );
   assert.doesNotMatch(
     content,
-    /GitHub Org|MIT Core|polymarket-paper|10,000-run|10k Monte Carlo|300-point|SVG badge|x402 API|0x32eceaC45DBED9E555dAb80346aBd4Ab9C676206|\.lic\b/i,
-    `${label} must not contain contradicted entity/license/metric/tip-wallet/.lic strings`,
+    /GitHub Org|MIT Core|polymarket-paper|10,000-run|10k Monte Carlo|300-point|SVG badge|x402 API|\.lic\b/i,
+    `${label} must not contain contradicted entity/license/metric/.lic strings`,
   );
   assert.doesNotMatch(
     content,
@@ -175,7 +175,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'dmarczero',
           'evalshield-copilot',
           'https://evalshield-copilot.apexhive-hq.workers.dev/',
-          'ApexHive Dual Source-Available License',
+          'MIT',
           '25,000',
           'SOL-PERP',
           '60,185',
@@ -189,7 +189,7 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'apexhive.hq@proton.me',
           '/terms',
           '/privacy',
-          '/refund',
+          '/donate',
         ]
       : mode === 'profile'
         ? [
@@ -204,21 +204,21 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
             'dmarczero',
             'evalshield-copilot',
             'https://evalshield-copilot.apexhive-hq.workers.dev/',
-            'ApexHive Dual Source-Available License',
+            'MIT',
             'Drawdown Guard',
             'BM25',
             '@apexhive-hq',
             'apexhive.hq@proton.me',
             '/terms',
             '/privacy',
-            '/refund',
+            '/donate',
           ]
       : mode === 'readme'
         ? [
             'slimmcp-proxy',
             'dmarczero',
             'evalshield-copilot',
-            'ApexHive Dual Source-Available License',
+            'MIT',
             '60,185',
             '1,286',
             '97.86%',
@@ -237,6 +237,7 @@ test('Static portfolio files satisfy 4-domain feature-first hygiene, security he
   const indexHtml = readFileSync(join(SITE_DIR, 'index.html'), 'utf8');
   const termsHtml = readFileSync(join(SITE_DIR, 'terms.html'), 'utf8');
   const privacyHtml = readFileSync(join(SITE_DIR, 'privacy.html'), 'utf8');
+  const donateHtml = readFileSync(join(SITE_DIR, 'donate.html'), 'utf8');
   const refundHtml = readFileSync(join(SITE_DIR, 'refund.html'), 'utf8');
   const appJs = readFileSync(join(SITE_DIR, 'app.js'), 'utf8');
   const llmsTxt = readFileSync(join(SITE_DIR, 'llms.txt'), 'utf8');
@@ -261,10 +262,12 @@ test('Static portfolio files satisfy 4-domain feature-first hygiene, security he
   assertPortfolioHygiene(refundHtml, 'site/refund.html', 'legal');
   assertPortfolioHygiene(llmsTxt, 'site/llms.txt', 'full');
   assertPortfolioHygiene(readmeMd, 'README.md', 'readme');
-  assert.match(indexHtml, /EVALSHIELD-PRO-v1/);
-  assert.match(indexHtml, /evalshield-copilot-entitlement\.json/);
-  assert.match(termsHtml, /EVALSHIELD-PRO-v1/);
-  assert.match(refundHtml, /evalshield-copilot-entitlement\.json/);
+  assert.ok(donateHtml.includes('0x32eceaC45DBED9E555dAb80346aBd4Ab9C676206'));
+  assert.ok(donateHtml.includes('4UyTxvrcqtYEsm5LQuiD5ofEJ4bMk6XJqv6G4St3GC9F'));
+  assert.ok(donateHtml.includes('bc1q2j0yqtn2cyslurxvx050vpgnamdqhxtegfs789'));
+  assert.ok(donateHtml.includes('TFVqcqQuGKsjwb6tFnhLyL3UudPdA6VnnN'));
+  assert.doesNotMatch(indexHtml, /99 USDC|499 USDC|EVALSHIELD-PRO-v1|0x32eceaC45DBED9E555dAb80346aBd4Ab9C676206/);
+  assert.match(refundHtml, /Checkout Retired/);
 
   if (existsSync(PROFILE_README)) {
     const profileMd = readFileSync(PROFILE_README, 'utf8');
@@ -279,6 +282,7 @@ test('Static portfolio files satisfy 4-domain feature-first hygiene, security he
     ['site/index.html', indexHtml],
     ['site/terms.html', termsHtml],
     ['site/privacy.html', privacyHtml],
+    ['site/donate.html', donateHtml],
     ['site/refund.html', refundHtml],
     ['site/app.js', appJs],
   ]) {
@@ -335,10 +339,11 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
     await waitForWranglerReady(`${baseUrl}/`, proc, () => logs);
 
     // 1. HTTP endpoint & security header verification via Wrangler Pages (no 308 redirects on clean paths)
-    const [homeRes, termsRes, privacyRes, refundRes, llmsRes, robotsRes] = await Promise.all([
+    const [homeRes, termsRes, privacyRes, donateRes, refundRes, llmsRes, robotsRes] = await Promise.all([
       fetch(`${baseUrl}/`, { redirect: 'manual' }),
       fetch(`${baseUrl}/terms`, { redirect: 'manual' }),
       fetch(`${baseUrl}/privacy`, { redirect: 'manual' }),
+      fetch(`${baseUrl}/donate`, { redirect: 'manual' }),
       fetch(`${baseUrl}/refund`, { redirect: 'manual' }),
       fetch(`${baseUrl}/llms.txt`, { redirect: 'manual' }),
       fetch(`${baseUrl}/robots.txt`, { redirect: 'manual' }),
@@ -349,6 +354,7 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
       ['/', homeRes],
       ['/terms', termsRes],
       ['/privacy', privacyRes],
+      ['/donate', donateRes],
       ['/refund', refundRes],
     ];
     for (const [pathLabel, res] of htmlChecks) {
@@ -411,7 +417,7 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
       'dmarczero',
       'evalshield-copilot',
       'EvalShield Copilot — Read-Only Prop-Firm & Futures Risk Shield',
-      'Solo local use: Free · Team: $99 USDC · Enterprise: $499 USDC',
+      'MIT License',
     ]) {
       assert.ok(bodyText.includes(expectedText), `Showcase body must include: ${expectedText}`);
     }
@@ -428,7 +434,7 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
     assert.ok(hrefs.includes('https://github.com/apexhive-hq/dmarczero'));
     assert.ok(hrefs.includes('/terms'));
     assert.ok(hrefs.includes('/privacy'));
-    assert.ok(hrefs.includes('/refund'));
+    assert.ok(hrefs.includes('/donate'));
     for (const href of hrefs) {
       assert.doesNotMatch(href, /(?:terms|privacy|refund)\.html/, `Unexpected .html href: ${href}`);
     }
@@ -467,13 +473,20 @@ test('Wrangler Pages dev serves showcase + legal pages with security headers and
     const updatedCost = Number.parseFloat(updatedCostText.replace('$', ''));
     assert.ok(updatedCost > 10, `Expected updated session savings > $10, got ${updatedCostText}`);
 
-    // Legal pages render cleanly
+    // Legal & minimalist donate pages render cleanly
     await page.goto(`${baseUrl}/terms`, { waitUntil: 'networkidle' });
-    assert.match((await page.locator('body').textContent()) ?? '', /AS IS.*ApexHive Dual Source-Available License/s);
+    assert.match((await page.locator('body').textContent()) ?? '', /MIT License.*AS IS/s);
     await page.goto(`${baseUrl}/privacy`, { waitUntil: 'networkidle' });
     assert.match((await page.locator('body').textContent()) ?? '', /Zero Cookies/i);
+    await page.goto(`${baseUrl}/donate`, { waitUntil: 'networkidle' });
+    const donateText = (await page.locator('body').textContent()) ?? '';
+    assert.ok(donateText.includes('0x32eceaC45DBED9E555dAb80346aBd4Ab9C676206'));
+    assert.ok(donateText.includes('4UyTxvrcqtYEsm5LQuiD5ofEJ4bMk6XJqv6G4St3GC9F'));
+    assert.ok(donateText.includes('bc1q2j0yqtn2cyslurxvx050vpgnamdqhxtegfs789'));
+    assert.ok(donateText.includes('TFVqcqQuGKsjwb6tFnhLyL3UudPdA6VnnN'));
+    assert.equal(await page.locator('.copy-btn').count(), 4);
     await page.goto(`${baseUrl}/refund`, { waitUntil: 'networkidle' });
-    assert.match((await page.locator('body').textContent()) ?? '', /7 days/i);
+    assert.match((await page.locator('body').textContent()) ?? '', /retired/i);
 
     // Mobile 375x812 viewport zero horizontal overflow
     await page.setViewportSize({ width: 375, height: 812 });
