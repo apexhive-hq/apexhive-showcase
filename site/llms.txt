@@ -34,6 +34,9 @@
 - `openapi-slim` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI (`slim`) with a built-in YAML 1.2 parser that compresses OpenAPI 3.0/3.1 specs into a slim LLM endpoint catalog, strips verbose prose and `x-` clutter, collapses cyclic `$ref`s safely, and reports exact UTF-8 byte & estimated token reduction.
   - GitHub: https://github.com/apexhive-hq/openapi-slim
   - npm: https://www.npmjs.com/package/openapi-slim (`npx -y openapi-slim --demo`)
+- `zafkiel-vault` (`v1.0.0`, MIT, `Node >=24.20.0`): Zero-dependency local AI memory incremental backup CLI built on Node 24 native `node:zlib` Zstd and `node:sqlite` `backup()` — SHA-256 content-addressed deduplication, `size + mtimeMs` fast skip, Tier A/B/C policy, `.zafkielignore`, low-CPU throttling, and GFS `prune --dry-run`.
+  - GitHub: https://github.com/apexhive-hq/zafkiel-vault
+  - npm: https://www.npmjs.com/package/zafkiel-vault (`npx -y zafkiel-vault --demo`)
 
 ## Payments & Web3 Ops
 - `zerofiat-base-checkout-kit` (`v2.1.2`, MIT, `Node >=22.18 LTS`): Non-custodial Base Mainnet USDC (`eip155:8453`) payment verification on Cloudflare Workers with EOA (`EIP-191`) + Smart Wallet (`ERC-1271` / `EIP-6492`) signature proofs, scoped `TxClaimLockDO` anti-replay locks (`409` on replay), and offline Ed25519 receipts.
@@ -41,6 +44,9 @@
   - Live Reference Worker: https://zerofiat-base-checkout-kit.apexhive-hq.workers.dev
 - `web3-ops-automation-pack` (`v1.0.3`, MIT, `Node >=22.18 LTS` / `Python 3.12+`): Four verification and QA modules — strict `BigInt` Base USDC watcher, `finalized` Solana SPL USDC verifier (TypeScript & Python), Playwright EIP-1193 checkout QA harness, and fail-closed HMAC-authenticated n8n webhook templates.
   - GitHub: https://github.com/apexhive-hq/web3-ops-automation-pack
+- `@apexhive.hq/chainguard` (`v1.0.0`, MIT, `Node >=24`): Read-only Base / EVM contract and vault security sentinel CLI plus optional self-hosted Cloudflare Worker watcher — multi-RPC failover, strict `BigInt` log parsing, anti-replay `node:sqlite` state, and SSRF-safe HMAC webhooks.
+  - GitHub: https://github.com/apexhive-hq/chainguard
+  - npm: https://www.npmjs.com/package/@apexhive.hq/chainguard (`npx -y @apexhive.hq/chainguard watch --demo`)
 
 ## Operations & Email Defense
 - `open-center-os` (`v2.2.2`, MIT, `Node >=24` for `node:sqlite`): Self-hosted multi-branch ERP for schools, studios, and service centers — student & CRM trial leads, weekly class timetables, QR check-in passes, POS invoicing & refunds, multi-branch revenue analytics, trilingual UI (EN/繁中/簡中) & bilingual EN/ZH receipts, and `scrypt` password hashing with SQLite session revocation.
@@ -62,6 +68,12 @@
 - `nativelock` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI auditing `package.json` and lockfiles (`package-lock.json`, `pnpm-lock.yaml`, `yarn.lock`) for dependencies requiring a local C/C++ toolchain (`node-gyp`, `binding.gyp`, or known native addons) while allowing official prebuilt binaries (`esbuild`, `workerd`, Playwright).
   - GitHub: https://github.com/apexhive-hq/nativelock
   - npm: https://www.npmjs.com/package/nativelock (`npx -y nativelock --demo`)
+- `adstxtguard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI validating local `ads.txt`, `app-ads.txt`, and `sellers.json` IAB syntax, required fields, and same-tree cross-checks (bilingual EN/zh-TW docs).
+  - GitHub: https://github.com/apexhive-hq/adstxtguard
+  - npm: https://www.npmjs.com/package/adstxtguard (`npx -y adstxtguard --demo`)
+- `@apexhive.hq/packguard` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline npm pack hygiene checker verifying root MIT `LICENSE`, packed `bin` targets, and zero `dist`/`test`/`node_modules`/secret leaks (bilingual EN/zh-TW docs).
+  - GitHub: https://github.com/apexhive-hq/packguard
+  - npm: https://www.npmjs.com/package/@apexhive.hq/packguard (`npx -y @apexhive.hq/packguard --demo`)
 
 ## Trading Risk Control
 - `slimquant` (`v1.0.2`, MIT, `Node >=22.13 LTS`): Non-advisory deterministic quantitative risk gate, purged walk-forward backtester, Brier hash-chained `node:sqlite` ledger, TradingView Pine Script v6 exporter, and stdio MCP server with opt-in LLM synthesis (zero automated order placement).
@@ -87,6 +99,10 @@ npx -y cassette-guard --demo
 npx -y pathguard --demo
 npx -y bindguard --demo
 npx -y nativelock --demo
+npx -y adstxtguard --demo
+npx -y @apexhive.hq/packguard --demo
+npx -y @apexhive.hq/chainguard watch --demo
+npx -y zafkiel-vault --demo
 npx -y slimquant doctor
 ```
 

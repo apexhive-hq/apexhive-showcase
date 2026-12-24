@@ -64,7 +64,7 @@
 
     <section id="ecosystem">
       <h2>Engineering Portfolio by Domain</h2>
-      <p class="sub">Nineteen MIT-licensed open-source repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path, inbound-bind, and native-addon checks, payment verification, operations, email defense, and read-only trading risk analysis.</p>
+      <p class="sub">Twenty-three MIT-licensed open-source repositories for agent tooling, MCP locks, AI spend defense, skill curation, cross-AI history search, incremental AI memory backup, OpenAPI context compression, fixture credential hygiene, link integrity, unsafe-path, inbound-bind, native-addon, ads.txt, and pack hygiene checks, payment verification, operations, email defense, and read-only trading risk analysis.</p>
 
       <div class="table-wrap">
         <table>
@@ -181,6 +181,18 @@
             </tr>
             <tr>
               <td>
+                <span class="tag">AI Agent &amp; MCP Tools</span><br />
+                <strong><a href="https://github.com/apexhive-hq/zafkiel-vault" target="_blank" rel="noopener noreferrer"><code>zafkiel-vault</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Zero-dependency local AI memory incremental backup CLI built on Node 24 native <code>node:zlib</code> Zstd and <code>node:sqlite</code> <code>backup()</code>. Features SHA-256 content-addressed deduplication, <code>size + mtimeMs</code> fast skip, Tier A/B/C policy, <code>.zafkielignore</code>, low-CPU throttling, and GFS <code>prune --dry-run</code>.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/zafkiel-vault" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/zafkiel-vault" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;24.20.0</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <span class="tag">Operations &amp; Web Hygiene</span><br />
                 <strong><a href="https://github.com/apexhive-hq/linkrot-guard" target="_blank" rel="noopener noreferrer"><code>linkrot-guard</code></a> (<code>v1.0.0</code>)</strong>
               </td>
@@ -241,6 +253,30 @@
             </tr>
             <tr>
               <td>
+                <span class="tag">Operations &amp; Web Hygiene</span><br />
+                <strong><a href="https://github.com/apexhive-hq/adstxtguard" target="_blank" rel="noopener noreferrer"><code>adstxtguard</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Zero-dependency offline CLI validating local <code>ads.txt</code>, <code>app-ads.txt</code>, and <code>sellers.json</code> IAB syntax, required fields, and same-tree cross-checks with bilingual EN / zh-TW documentation.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/adstxtguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/adstxtguard" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">Operations &amp; Web Hygiene</span><br />
+                <strong><a href="https://github.com/apexhive-hq/packguard" target="_blank" rel="noopener noreferrer"><code>@apexhive.hq/packguard</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Zero-dependency offline npm packaging hygiene checker verifying root MIT <code>LICENSE</code>, packed <code>bin</code> targets, and zero <code>dist</code>, test, <code>node_modules</code>, or secret leaks (bilingual EN / zh-TW documentation).</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/packguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/@apexhive.hq/packguard" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
                 <span class="tag">Payments &amp; Web3 Ops</span><br />
                 <strong><a href="https://github.com/apexhive-hq/zerofiat-base-checkout-kit" target="_blank" rel="noopener noreferrer"><code>zerofiat-base-checkout-kit</code></a> (<code>v2.1.2</code>)</strong>
               </td>
@@ -260,6 +296,18 @@
               <td>
                 <a href="https://github.com/apexhive-hq/web3-ops-automation-pack" target="_blank" rel="noopener noreferrer">GitHub</a><br />
                 <span class="muted">MIT &bull; Node &ge;22.18 LTS / Python 3.12+</span>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="tag">Payments &amp; Web3 Ops</span><br />
+                <strong><a href="https://github.com/apexhive-hq/chainguard" target="_blank" rel="noopener noreferrer"><code>@apexhive.hq/chainguard</code></a> (<code>v1.0.0</code>)</strong>
+              </td>
+              <td>Read-only Base / EVM contract and vault security sentinel CLI plus optional self-hosted Cloudflare Worker watcher. Features multi-RPC failover, strict <code>BigInt</code> log parsing, anti-replay <code>node:sqlite</code> state, and SSRF-safe HMAC webhooks.</td>
+              <td>
+                <a href="https://github.com/apexhive-hq/chainguard" target="_blank" rel="noopener noreferrer">GitHub</a> &bull;
+                <a href="https://www.npmjs.com/package/@apexhive.hq/chainguard" target="_blank" rel="noopener noreferrer">npm</a><br />
+                <span class="muted">MIT &bull; Node &ge;24</span>
               </td>
             </tr>
             <tr>
@@ -445,6 +493,10 @@ npx -y cassette-guard --demo
 npx -y pathguard --demo
 npx -y bindguard --demo
 npx -y nativelock --demo
+npx -y adstxtguard --demo
+npx -y @apexhive.hq/packguard --demo
+npx -y @apexhive.hq/chainguard watch --demo
+npx -y zafkiel-vault --demo
 
 # 3. Run slimquant deterministic quant risk gate &amp; benchmark (MIT, Node &gt;=22.13 LTS):
 npx -y slimquant doctor
@@ -471,7 +523,7 @@ pnpm run typecheck &amp;&amp; pnpm test &amp;&amp; pnpm run benchmark</pre>
       </div>
 
       <div class="notice">
-        <strong>Support &amp; Policies:</strong> All nineteen repositories (including <code>evalshield-copilot</code>) are MIT-licensed open source. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/donate">Donate</a>.
+        <strong>Support &amp; Policies:</strong> All twenty-three repositories (including <code>evalshield-copilot</code>) are MIT-licensed open source. Contact: <a href="mailto:apexhive.hq@proton.me">apexhive.hq@proton.me</a> &bull; <a href="/terms">Terms</a> &bull; <a href="/privacy">Privacy</a> &bull; <a href="/donate">Donate</a>.
       </div>
     </section>
   </main>
