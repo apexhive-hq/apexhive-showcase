@@ -163,7 +163,6 @@ function assertPortfolioHygiene(content, label, mode = 'full') {
           'chatatlas',
           'portlobby',
           'openapi-slim',
-          'zafkiel-vault',
           'linkrot-guard',
           'cassette-guard',
           'pathguard',

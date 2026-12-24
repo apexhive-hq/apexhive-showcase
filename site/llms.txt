@@ -34,9 +34,6 @@
 - `openapi-slim` (`v1.0.0`, MIT, `Node >=24`): Zero-dependency offline CLI (`slim`) with a built-in YAML 1.2 parser that compresses OpenAPI 3.0/3.1 specs into a slim LLM endpoint catalog, strips verbose prose and `x-` clutter, collapses cyclic `$ref`s safely, and reports exact UTF-8 byte & estimated token reduction.
   - GitHub: https://github.com/apexhive-hq/openapi-slim
   - npm: https://www.npmjs.com/package/openapi-slim (`npx -y openapi-slim --demo`)
-- `zafkiel-vault` (`v1.0.0`, MIT, `Node >=24.20.0`): Zero-dependency local AI memory incremental backup CLI built on Node 24 native `node:zlib` Zstd and `node:sqlite` `backup()` — SHA-256 content-addressed deduplication, `size + mtimeMs` fast skip, Tier A/B/C policy, `.zafkielignore`, low-CPU throttling, and GFS `prune --dry-run`.
-  - GitHub: https://github.com/apexhive-hq/zafkiel-vault
-  - npm: https://www.npmjs.com/package/zafkiel-vault (`npx -y zafkiel-vault --demo`)
 
 ## Payments & Web3 Ops
 - `zerofiat-base-checkout-kit` (`v2.1.2`, MIT, `Node >=22.18 LTS`): Non-custodial Base Mainnet USDC (`eip155:8453`) payment verification on Cloudflare Workers with EOA (`EIP-191`) + Smart Wallet (`ERC-1271` / `EIP-6492`) signature proofs, scoped `TxClaimLockDO` anti-replay locks (`409` on replay), and offline Ed25519 receipts.
@@ -102,7 +99,6 @@ npx -y nativelock --demo
 npx -y adstxtguard --demo
 npx -y @apexhive.hq/packguard --demo
 npx -y @apexhive.hq/chainguard watch --demo
-npx -y zafkiel-vault --demo
 npx -y slimquant doctor
 ```
 
